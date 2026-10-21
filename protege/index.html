@@ -111,6 +111,10 @@ nav {
 .hero-cta:hover { filter: brightness(1.05); }
 .hero-cta:active { transform: scale(0.97); }
 .trust-row { margin-top: 28px; font-size: 13px; color: var(--muted); }
+.agent-badge { display: inline-flex; align-items: center; gap: 12px; text-align: left; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 100px; padding: 6px 18px 6px 6px; }
+.agent-badge img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2px solid var(--gold); background: var(--navy-mid); flex-shrink: 0; }
+.agent-badge strong { display: block; color: var(--white); font-size: 14px; }
+.agent-badge span { display: block; font-size: 12px; }
 
 /* cinematic stagger-in, released once body.revealed is set */
 .hero .eyebrow, .hero .hero-video-frame, .hero-cta, .hero .trust-row { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -153,6 +157,10 @@ body.revealed .hero .trust-row { opacity: 1; transform: none; transition-delay: 
 .particle { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--green); opacity: 0; animation: burst 900ms ease-out forwards; }
 @keyframes burst { 0% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.3); } }
 .reveal-sub { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 28px; }
+.reveal-agent { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; text-align: left; }
+.reveal-agent img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2px solid var(--gold); box-shadow: 0 0 24px var(--gold-glow); background: var(--navy); flex-shrink: 0; }
+.reveal-agent p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.reveal-agent strong { color: var(--white); }
 .reveal-cta { display: flex; flex-direction: column; gap: 12px; }
 .wa-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); padding: 16px 24px; border-radius: 10px; font-weight: 800; font-size: 15px; text-decoration: none; }
 .call-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; color: var(--white); border: 1px solid var(--border-hover); padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; }
@@ -161,6 +169,8 @@ body.revealed .hero .trust-row { opacity: 1; transform: none; transition-delay: 
 footer { background:var(--navy-mid); border-top:1px solid var(--border); padding:32px 40px; }
 .footer-bottom { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
 .footer-bottom p { font-size:12px; color:var(--muted); }
+.footer-brand { display:flex; align-items:center; gap:12px; }
+.footer-brand img { height:44px; width:auto; }
 .footer-bottom a { color: var(--gold-muted); text-decoration: none; font-size: 13px; }
 
 .wa-float { position:fixed; bottom:28px; right:28px; z-index:200; }
@@ -200,7 +210,12 @@ footer { background:var(--navy-mid); border-top:1px solid var(--border); padding
   <h1 class="sr-only">Tu seguro médico no te protege como crees. El deducible existe para que tú sigas pagando.</h1>
   <p class="sr-only">La nueva forma de protegerte: el seguro que te paga a ti, no al hospital.</p>
   <button class="hero-cta" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Descubre cuánto te pagarían →</button>
-  <p class="trust-row">💬 Agente licenciado · En español · Sin compromiso · Respuesta en minutos</p>
+  <div class="trust-row">
+    <div class="agent-badge">
+      <img src="media/daniel-paz.webp" alt="Daniel Paz Galvis, agente licenciado de Rhema Insurance" width="48" height="48">
+      <div><strong>Daniel Paz Galvis</strong><span>Agente licenciado · En español · Sin compromiso</span></div>
+    </div>
+  </div>
 </section>
 
 <div class="quiz-wrap" id="quiz">
@@ -249,6 +264,10 @@ footer { background:var(--navy-mid); border-top:1px solid var(--border); padding
       <div class="reveal-label">Beneficio potencial en efectivo</div>
       <div class="reveal-number" id="revealNumber"><span id="particles" class="particles"></span><span id="revealText">$0 – $0</span></div>
       <p class="reveal-sub">Si tuvieras un accidente u hospitalización, este es el rango de beneficio en efectivo que podrías recibir directamente a ti — no al hospital — con un seguro suplementario diseñado para tu situación.</p>
+      <div class="reveal-agent">
+        <img src="media/daniel-paz.webp" alt="Daniel Paz Galvis" width="64" height="64" loading="lazy">
+        <p><strong>Daniel Paz Galvis</strong> te ayuda personalmente a cotizarlo, en español y sin compromiso.</p>
+      </div>
       <div class="reveal-cta">
         <a class="wa-cta" id="waCta" href="#" target="_blank" onclick="fbq('track','Lead')">💬 Cotiza este beneficio gratis, en español →</a>
         <a class="call-cta" href="tel:+14076035896" onclick="fbq('track','Contact')">📞 Prefiero llamar ahora</a>
@@ -261,7 +280,10 @@ footer { background:var(--navy-mid); border-top:1px solid var(--border); padding
 
 <footer>
   <div class="footer-bottom">
-    <p>© 2026 Rhema Insurance · Todos los derechos reservados</p>
+    <div class="footer-brand">
+      <img src="https://rhema360.com/rhema-logo.png" alt="Rhema Insurance" loading="lazy">
+      <p>© 2026 Rhema Insurance · Todos los derechos reservados</p>
+    </div>
     <a href="https://rhema360.com/">← Volver al inicio</a>
   </div>
 </footer>
